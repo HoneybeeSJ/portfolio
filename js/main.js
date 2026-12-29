@@ -20,12 +20,14 @@
   menuBtn.addEventListener('click', () => {
     const open = mobileMenu.classList.toggle('open');
     menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
   });
 
   document.querySelectorAll('.mob-link').forEach(link => {
     link.addEventListener('click', () => {
       mobileMenu.classList.remove('open');
       menuBtn.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
     });
   });
 

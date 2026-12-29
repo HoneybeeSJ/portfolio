@@ -1,4 +1,4 @@
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css');
 /* ═══════════════════════════════════════════════════════
    VARIABLES & RESET
 ═══════════════════════════════════════════════════════ */
@@ -211,9 +211,10 @@ h1, h2, h3 {
   border-bottom: 1px solid var(--glass-border);
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s ease;
+  visibility: hidden;
+  transition: max-height 0.35s ease, visibility 0s linear 0.35s;
 }
-.mobile-menu.open { max-height: 480px; }
+.mobile-menu.open { max-height: 480px; visibility: visible; transition: max-height 0.35s ease; }
 .mobile-menu ul { padding: 16px 24px 24px; }
 .mobile-menu li { border-bottom: 1px solid var(--glass-border); }
 .mobile-menu li:last-child { border: none; }
@@ -2847,6 +2848,7 @@ body::before {
 .pv-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-size:17px;color:var(--text);transition:background .15s,color .15s,border-color .15s,transform .1s}
 .pv-btn:hover{background:var(--honey);border-color:var(--honey);color:#111}
 .pv-btn:active{transform:scale(.93)}
+.pv-btn[hidden]{display:none}
 
 /* 전체 목록 */
 .pv-list{margin-top:88px}
@@ -2886,9 +2888,10 @@ body::before {
 @media (max-width:860px){
   .pv-tab{min-height:64px}
   .pv-tab .nm{font-size:14px}
-  .pv-stage{display:block;height:auto}
-  .pv-slide{display:none}
-  .pv-slide.is-active{display:block}
+  /* 슬라이드를 한 칸에 겹쳐 가장 긴 것에 높이를 맞춘다: 넘어갈 때 아래 내용이 밀리지 않게 */
+  .pv-stage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}
+  .pv-slide{display:block;grid-area:1/1;visibility:hidden}
+  .pv-slide.is-active{visibility:visible}
   .pv-media{aspect-ratio:16/11}
   .pv-copy{padding:20px}
   .pv-facts>div{grid-template-columns:48px 1fr}

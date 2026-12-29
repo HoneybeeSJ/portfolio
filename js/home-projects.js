@@ -29,12 +29,12 @@
     setNext();
   }
   // 자동 순환: 마우스·포커스가 있거나 화면 밖이면 멈추고, 모션 줄이기 설정이면 돌리지 않는다
-  var AUTO_MS=6500, timer=null, held=false, onScreen=false;
+  var AUTO_MS=6500, timer=null, held=false, onScreen=false, paused=false;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function stopAuto(){ if(timer){ clearInterval(timer); timer=null } }
   function runAuto(){
     stopAuto();
-    if(reduce||held||!onScreen||document.hidden) return;
+    if(reduce||paused||held||!onScreen||document.hidden) return;
     timer=setInterval(function(){ go(cur+1,true) },AUTO_MS);
   }
   function go(i,auto){ cur=(i+N)%N; render(); if(!auto) runAuto() }
@@ -43,6 +43,15 @@
   banner.addEventListener('focusin',function(){ held=true; stopAuto() });
   banner.addEventListener('focusout',function(){ held=false; runAuto() });
   document.addEventListener('visibilitychange',runAuto);
+  // 정지 버튼: 터치 화면에서도 자동 넘김을 멈출 수 있게 한다. 모션 줄이기 설정이면 자동 넘김이 없어 숨긴다
+  var pauseBtn=document.getElementById('pvPause');
+  if(reduce) pauseBtn.hidden=true;
+  pauseBtn.addEventListener('click',function(){
+    paused=!paused;
+    pauseBtn.setAttribute('aria-label',paused?'자동 넘김 다시 시작':'자동 넘김 정지');
+    pauseBtn.firstElementChild.className='ph '+(paused?'ph-play':'ph-pause');
+    runAuto();
+  });
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(e){ onScreen=e[0].isIntersecting; runAuto() }).observe(banner);
   }
