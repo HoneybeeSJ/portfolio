@@ -778,3 +778,8 @@
   .rd-main li:not(:last-child)::after { display: none; }
   .rd-fork { grid-template-columns: 1fr; }
 }
+
+/* 화면 자료가 한 장인 페이지: 본문 폭으로 크게 */
+.pd-page .pd-shots.pd-shots-one { grid-template-columns: minmax(0, 1fr); }
+.pd-page .pd-shots-one .thumb { aspect-ratio: 1920 / 1332; }
+.pd-page .pd-shots-one .cap { font-size: 0.86rem; }

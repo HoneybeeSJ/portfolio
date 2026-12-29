@@ -3113,3 +3113,10 @@ body::before {
 #projects .sec-header, #skills .sec-header { margin-bottom: 28px; }
 .pv-group { padding-top: 36px; }
 .pv-group-head { padding-bottom: 10px; }
+
+/* 대표 배너 탭 5개: 좁은 화면에서는 소속을 숨기고(본문 첫 줄에 있음) 위쪽 정렬 */
+@media (max-width: 640px) {
+  .pv-tabs { align-items: start; }
+  .pv-tab { min-height: 0; }
+  .pv-tab .co { display: none; }
+}
